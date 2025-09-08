@@ -1,5 +1,5 @@
 'use strict'
-const cbor = require('cbor-js')
+const cbor = require('borc')
 const CuckooFilter = require('./cuckoo-filter')
 let _filterSeries = new WeakMap()
 let _scale = new WeakMap()
@@ -159,10 +159,10 @@ module.exports = class ScalableCuckooFilter {
   }
 
   toCBOR(){
-    return Buffer.from(cbor.encode(this.toJSON()))
+    return cbor.encode(this.toJSON())
   }
   static fromCBOR(buf){
-    let obj = cbor.decode(buf.buffer)
+    let obj = cbor.decodeFirst(buf)
     return ScalableCuckooFilter.fromJSON(obj)
   }
 }
