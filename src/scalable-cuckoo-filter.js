@@ -166,5 +166,3 @@ module.exports = class ScalableCuckooFilter {
     return ScalableCuckooFilter.fromJSON(obj)
   }
 }
-
-
