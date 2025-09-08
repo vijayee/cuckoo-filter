@@ -159,11 +159,12 @@ module.exports = class ScalableCuckooFilter {
   }
 
   toCBOR(){
-    return Buffer.from(cbor.encode(this.toJSON()))
+    return cbor.encode(this.toJSON())
   }
   static fromCBOR(buf){
-    let obj = cbor.decodeFirst(buf.buffer)
+    let obj = cbor.decodeFirst(buf)
     return ScalableCuckooFilter.fromJSON(obj)
   }
 }
+
 
